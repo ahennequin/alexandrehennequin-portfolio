@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "ingest": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/ingest.ts",
-    "test": "node --test \"lib/**/*.test.ts\""
+    "test": "node --test lib/*.test.ts"
   },
   "dependencies": {
     "@google/genai": "^2.19.0",
