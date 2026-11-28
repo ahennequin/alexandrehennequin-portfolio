@@ -111,7 +111,8 @@ async function buildChunksForLocale(locale: Locale): Promise<Chunk[]> {
   }
 
   for (const edu of cv.education) {
-    const key = `${locale}-cv-edu-${slugify(edu.institution)}`;
+    // Institution alone is not unique: one school can award several degrees.
+    const key = `${locale}-cv-edu-${slugify(edu.institution)}-${slugify(edu.degree)}`;
     chunks.push({
       id: uuidFromKey(key),
       text: `${edu.degree}, ${edu.institution}, ${edu.startDate} — ${edu.endDate}. ${edu.details}.`,
@@ -197,7 +198,27 @@ async function buildChunksForLocale(locale: Locale): Promise<Chunk[]> {
   return chunks;
 }
 
+/**
+ * Chunk ids double as Qdrant point ids, so two chunks sharing one makes the
+ * later upsert silently overwrite the earlier and drop it from the index.
+ * Fail the ingest loudly instead, naming the keys that need disambiguating.
+ */
+export function assertUniqueChunkIds(chunks: Chunk[]): void {
+  const keyById = new Map<string, string | undefined>();
+  for (const c of chunks) {
+    if (keyById.has(c.id)) {
+      throw new Error(
+        `Duplicate chunk id ${c.id} (keys "${keyById.get(c.id)}" and "${c.metadata.key}"): ` +
+          "make the chunk key more specific in lib/chunks.ts"
+      );
+    }
+    keyById.set(c.id, c.metadata.key);
+  }
+}
+
 export async function buildChunks(): Promise<Chunk[]> {
   const perLocale = await Promise.all(LOCALES.map(buildChunksForLocale));
-  return perLocale.flat();
+  const chunks = perLocale.flat();
+  assertUniqueChunkIds(chunks);
+  return chunks;
 }
