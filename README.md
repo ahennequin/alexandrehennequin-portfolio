@@ -42,9 +42,14 @@ All four keys are Vercel environment variables. The two optional `UPSTASH_REDIS_
 npm install
 npm run ingest      # build the embedding index in Qdrant (needs .env with Qdrant + Voyage keys)
 npm run dev         # http://localhost:3000
+npm test            # unit tests (node:test, no extra dependencies)
 ```
 
-`npm run ingest` chunks `content/`, embeds each chunk with `voyage-4`, recreates the `site_content` collection, and upserts the vectors. Re-run it after editing any content file so the assistant stays in sync with the site.
+`npm run ingest` chunks `content/`, embeds each chunk with `voyage-4`, recreates the `site_content` collection, and upserts the vectors. Re-run it after editing any content file so the assistant stays in sync with the site. Each chunk's id doubles as its Qdrant point id, so the ingest refuses to run if two chunks derive the same id (one would silently overwrite the other).
+
+### Automatic reindexing (GitHub Actions)
+
+`.github/workflows/ingest.yml` runs `npm test` then `npm run ingest` on pushes to `main` that touch `content/` or the ingest pipeline code, twice a week on a schedule (keeps the free Qdrant cluster from suspending), and on manual dispatch. It reads three **repository secrets** — `VOYAGEAI_API_KEY`, `QDRANT_CLUSTER_ENDPOINT`, `QDRANT_API_KEY` — which are copies of the Vercel values, not links to them. When you rotate one of those keys, update the GitHub secret too (`gh secret set <NAME>`), or the scheduled runs start failing with `401`.
 
 ## Bilingual site (EN / FR)
 
@@ -84,7 +89,7 @@ Outreach messages from the owner's private Lead CRM carry a discreet personal li
 - **Privacy:** no cookie, open tracking, pixels or third-party trackers. The privacy page (`/privacy`, `/fr/privacy`, linked from the footer and from every first CRM message) describes this; keep it in step with any change here.
 - **Secret:** set `CRM_TRACKING_SECRET` (32+ characters) only as a server-side Vercel env var, never as `NEXT_PUBLIC_*`, and to the same value as the CRM's `PORTFOLIO_TRACKING_SECRET`.
 
-`npm test` runs the unit tests (`node --test`): code format, signature scheme, and redirect behaviour with the CRM down or unconfigured.
+`npm test` covers this in `lib/crmTracking.test.ts`: code format, signature scheme, and redirect behaviour with the CRM down or unconfigured.
 
 ## Deploy to Vercel
 
