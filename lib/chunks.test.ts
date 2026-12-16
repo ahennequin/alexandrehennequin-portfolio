@@ -49,3 +49,15 @@ describe("assertUniqueChunkIds", () => {
     );
   });
 });
+
+test("experience chunks: Impact heading appears only when there are impact items", async () => {
+  const chunks = await buildChunks();
+  for (const lang of ["en", "fr"]) {
+    const byKey = (slug: string) =>
+      chunks.find((c) => c.metadata.key === `${lang}-cv-exp-${slug}`);
+    const nosho = byKey("nosho");
+    assert.ok(nosho);
+    assert.doesNotMatch(nosho.text, /Impact:/);
+    assert.match(byKey("o-kidia")?.text ?? "", /Impact:\n- /);
+  }
+});

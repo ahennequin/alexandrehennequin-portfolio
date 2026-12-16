@@ -82,8 +82,9 @@ async function buildChunksForLocale(locale: Locale): Promise<Chunk[]> {
         `Challenge: ${exp.challenge}`,
         "Actions:",
         ...exp.actions.map((a) => `- ${a}`),
-        "Impact:",
-        ...exp.impact.map((i) => `- ${i}`),
+        ...(exp.impact.length > 0
+          ? ["Impact:", ...exp.impact.map((i) => `- ${i}`)]
+          : []),
       ].join("\n"),
       metadata: {
         source: "cv",

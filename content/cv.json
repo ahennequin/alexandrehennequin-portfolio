@@ -77,6 +77,20 @@
     ],
     "experience": [
       {
+        "role": "AI Architect",
+        "company": "Nosho",
+        "location": "Marseille, France",
+        "startDate": "2026",
+        "endDate": "Present",
+        "challenge": "Nosho runs an agentic AI voice system that helps practitioners and hospital help desks book and cancel appointments.",
+        "actions": [
+          "Helping to redesign the whole architecture",
+          "Designing a system to improve the voice agent",
+          "Exploring new ways to improve the speech-to-speech agent"
+        ],
+        "impact": []
+      },
+      {
         "role": "Independent AI & Data Science Consultant",
         "company": "Self-employed",
         "location": "Marseille, France",
@@ -229,6 +243,20 @@
       }
     ],
     "experience": [
+      {
+        "role": "Architecte IA",
+        "company": "Nosho",
+        "location": "Marseille, France",
+        "startDate": "2026",
+        "endDate": "Present",
+        "challenge": "Nosho exploite un système d'IA vocale agentique qui aide les praticiens et les standards hospitaliers à prendre et annuler des rendez-vous.",
+        "actions": [
+          "Accompagnement de la refonte complète de l'architecture",
+          "Conception d'un système visant à améliorer l'agent vocal",
+          "Exploration de nouvelles pistes d'amélioration de l'agent speech-to-speech"
+        ],
+        "impact": []
+      },
       {
         "role": "Consultant indépendant en IA & Data Science",
         "company": "Indépendant",
