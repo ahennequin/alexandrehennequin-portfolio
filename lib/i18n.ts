@@ -25,6 +25,8 @@ export const MESSAGES = {
       linkedin: "linkedin",
       github: "github",
       privacy: "privacy",
+      crmPrivacy: "crm privacy",
+      crmTerms: "crm terms",
     },
     home: {
       viewCv: "View CV",
@@ -84,6 +86,9 @@ export const MESSAGES = {
       title: "Privacy policy",
       updated: "Last updated: 19 November 2026",
     },
+    crmTerms: {
+      eyebrow: "Terms",
+    },
     chat: {
       title: "Portfolio assistant",
       subtitle: "RAG over this site's content",
@@ -119,6 +124,8 @@ export const MESSAGES = {
       linkedin: "linkedin",
       github: "github",
       privacy: "confidentialité",
+      crmPrivacy: "confidentialité crm",
+      crmTerms: "conditions crm",
     },
     home: {
       viewCv: "Voir le CV",
@@ -177,6 +184,9 @@ export const MESSAGES = {
       eyebrow: "Confidentialité",
       title: "Politique de confidentialité",
       updated: "Dernière mise à jour : 19 novembre 2026",
+    },
+    crmTerms: {
+      eyebrow: "Conditions",
     },
     chat: {
       title: "Assistant du portfolio",
