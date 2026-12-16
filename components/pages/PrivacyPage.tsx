@@ -1,6 +1,8 @@
 import { getCv } from "@/lib/content";
 import { getMessages, type Locale } from "@/lib/i18n";
 import LegalArticle from "@/components/LegalArticle";
+import InlineMarkdown from "@/components/InlineMarkdown";
+import { crmPrivacySummary } from "@/lib/crmLegal";
 
 type Section = { title: string; body: string[] };
 
@@ -138,12 +140,24 @@ export default async function PrivacyPage({ locale }: { locale: Locale }) {
   const cv = await getCv(locale);
   const t = getMessages(locale);
 
+  const [controller, ...rest] = sections(locale, cv.email);
+  const crm = crmPrivacySummary(locale);
+
   return (
     <LegalArticle
       eyebrow={t.privacy.eyebrow}
       title={t.privacy.title}
       updated={t.privacy.updated}
-      sections={sections(locale, cv.email)}
+      sections={[
+        controller,
+        {
+          title: crm.title,
+          body: crm.body.map((markdown) => (
+            <InlineMarkdown key={markdown} markdown={markdown} />
+          )),
+        },
+        ...rest,
+      ]}
     />
   );
 }

@@ -1,5 +1,3 @@
-import Link from "next/link";
-import ReactMarkdown from "react-markdown";
 import { getCv } from "@/lib/content";
 import { getMessages, type Locale } from "@/lib/i18n";
 import {
@@ -9,26 +7,7 @@ import {
   type CrmLegalDoc,
 } from "@/lib/crmLegal";
 import LegalArticle from "@/components/LegalArticle";
-
-function Inline({ markdown }: { markdown: string }) {
-  return (
-    <ReactMarkdown
-      components={{
-        p: ({ children }) => <>{children}</>,
-        code: ({ children }) => (
-          <code className="break-all font-mono text-sm text-ink">{children}</code>
-        ),
-        a: ({ href = "", children }) => (
-          <Link href={href} className="text-signal hover:underline">
-            {children}
-          </Link>
-        ),
-      }}
-    >
-      {markdown}
-    </ReactMarkdown>
-  );
-}
+import InlineMarkdown from "@/components/InlineMarkdown";
 
 export default async function CrmLegalPage({
   doc,
@@ -48,7 +27,7 @@ export default async function CrmLegalPage({
       sections={crmLegalSections(doc, locale, cv.email).map((section) => ({
         title: section.title,
         body: section.body.map((markdown) => (
-          <Inline key={markdown} markdown={markdown} />
+          <InlineMarkdown key={markdown} markdown={markdown} />
         )),
       }))}
     />

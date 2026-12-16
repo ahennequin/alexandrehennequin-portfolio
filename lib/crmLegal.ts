@@ -61,6 +61,39 @@ export function crmLegalSections(
   return SECTIONS[doc][locale](email);
 }
 
+// Summary shown on the site privacy page (/privacy), the URL registered on the
+// Google consent screen.
+export function crmPrivacySummary(locale: Locale): LegalSection {
+  return SUMMARY[locale];
+}
+
+const SUMMARY: Record<Locale, LegalSection> = {
+  en: {
+    title: "Lead CRM application and Google user data",
+    body: [
+      "Lead CRM is my private, single-user application: only I can sign in, and it connects to my own Google account.",
+      "Data accessed: my name, email address and profile picture at sign-in; my Google Calendar's free/busy times and events, including their guests.",
+      "Purpose: only to schedule and prepare my own meetings.",
+      "Google user data is never sold, never shared for advertising and never used to train AI models. It is passed only to the service providers and tools needed to run these features.",
+      `Lead CRM's use and transfer to any other app of information received from Google APIs adheres to the [Google API Services User Data Policy](${POLICY_URL}), including the Limited Use requirements.`,
+      `Access can be revoked in Lead CRM's Settings or on the Google account's [third-party access page](${PERMISSIONS_URL}).`,
+      `Full details: [Lead CRM privacy policy](${CRM_LEGAL_PATHS.privacy}).`,
+    ],
+  },
+  fr: {
+    title: "Application Lead CRM et données utilisateur Google",
+    body: [
+      "Lead CRM est mon application privée et mono-utilisateur : je suis seul à pouvoir m'y connecter et elle se connecte à mon propre compte Google.",
+      "Données consultées : mon nom, mon adresse email et ma photo de profil à la connexion ; les disponibilités et les événements de mon Google Agenda, invités compris.",
+      "Finalité : uniquement planifier et préparer mes propres rendez-vous.",
+      "Les données utilisateur Google ne sont jamais vendues, jamais partagées à des fins publicitaires et jamais utilisées pour entraîner des modèles d'IA. Elles ne sont transmises qu'aux prestataires et outils nécessaires à ces fonctions.",
+      `L'utilisation par Lead CRM des informations reçues des API Google, et leur transfert à toute autre application, respectent le [règlement Google API Services User Data Policy](${POLICY_URL}), y compris les exigences d'utilisation limitée (Limited Use).`,
+      `L'accès peut être retiré dans les réglages (Settings) de Lead CRM ou depuis la [page des accès tiers](${PERMISSIONS_URL}) du compte Google.`,
+      `Détails complets : [politique de confidentialité de Lead CRM](/fr${CRM_LEGAL_PATHS.privacy}).`,
+    ],
+  },
+};
+
 const SECTIONS: Record<
   CrmLegalDoc,
   Record<Locale, (email: string) => LegalSection[]>

@@ -84,7 +84,7 @@ export const MESSAGES = {
     privacy: {
       eyebrow: "Privacy",
       title: "Privacy policy",
-      updated: "Last updated: 19 November 2026",
+      updated: "Last updated: 16 December 2026",
     },
     crmTerms: {
       eyebrow: "Terms",
@@ -183,7 +183,7 @@ export const MESSAGES = {
     privacy: {
       eyebrow: "Confidentialité",
       title: "Politique de confidentialité",
-      updated: "Dernière mise à jour : 19 novembre 2026",
+      updated: "Dernière mise à jour : 16 décembre 2026",
     },
     crmTerms: {
       eyebrow: "Conditions",

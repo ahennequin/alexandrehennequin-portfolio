@@ -1,6 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { CRM_LEGAL_PATHS, crmLegalSections, type CrmLegalDoc } from "./crmLegal.ts";
+import {
+  CRM_LEGAL_PATHS,
+  crmLegalSections,
+  crmPrivacySummary,
+  type CrmLegalDoc,
+} from "./crmLegal.ts";
+import nextConfig from "../next.config.ts";
 
 const EMAIL = "owner@example.com";
 const DOCS: CrmLegalDoc[] = ["privacy", "terms"];
@@ -42,5 +48,26 @@ test("crm legal: languages match and internal links stay in their language", () 
     );
     const internal = (body: string) => [...body.matchAll(/\]\((\/[^)]*)\)/g)].map((m) => m[1]);
     assert.deepEqual(internal(text(doc, "fr")), internal(text(doc, "en")).map((href) => `/fr${href}`));
+  }
+});
+
+test("consent screen links: /terms redirects permanently to the CRM terms", async () => {
+  assert.deepEqual(await nextConfig.redirects!(), [
+    { source: "/terms", destination: CRM_LEGAL_PATHS.terms, permanent: true },
+    { source: "/fr/terms", destination: `/fr${CRM_LEGAL_PATHS.terms}`, permanent: true },
+  ]);
+});
+
+test("consent screen links: the site privacy page summary covers Google user data", () => {
+  for (const [locale, prefix] of [["en", ""], ["fr", "/fr"]] as const) {
+    const body = crmPrivacySummary(locale).body.join("\n");
+    for (const required of [
+      "Limited Use",
+      "https://developers.google.com/terms/api-services-user-data-policy",
+      "https://myaccount.google.com/permissions",
+      `](${prefix}${CRM_LEGAL_PATHS.privacy})`,
+    ]) {
+      assert.ok(body.includes(required), `${locale}: ${required}`);
+    }
   }
 });
