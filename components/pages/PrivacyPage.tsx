@@ -28,13 +28,13 @@ function sections(locale: Locale, email: string): Section[] {
       {
         title: "Finalité et base légale",
         body: [
-          "Prospection commerciale entre professionnels (B2B) pour mes missions freelance, fondée sur mon intérêt légitime (article 6.1.f du RGPD). Les messages portent sur votre activité professionnelle. Les données ne sont ni vendues ni cédées.",
+          "Prospection commerciale entre professionnels (B2B) pour mes missions freelance, fondée sur mon intérêt légitime (article 6.1.f du RGPD). Les messages portent sur votre activité professionnelle. Les données ne sont jamais vendues ; elles ne sont transmises qu'aux prestataires qui font fonctionner le CRM : ses hébergeurs (Vercel et Supabase), son fournisseur d'email et le service d'IA d'Anthropic.",
         ],
       },
       {
         title: "Durée de conservation",
         body: [
-          "Les données d'un contact sont supprimées 3 ans après le dernier échange. La suppression efface tout : fiche, échanges, résumés et données de suivi du lien.",
+          "Les données d'un contact sont supprimées 3 ans après le dernier échange. La suppression efface tout : fiche, échanges, résumés et données de suivi du lien. Les sauvegardes de la base peuvent contenir des données supprimées jusqu'à la suppression de la sauvegarde.",
         ],
       },
       {
@@ -61,7 +61,7 @@ function sections(locale: Locale, email: string): Section[] {
       {
         title: "Hébergement",
         body: [
-          "Ce site est hébergé par Vercel, qui fournit aussi des statistiques de fréquentation agrégées sans cookie. Les questions posées à l'assistant du site sont transmises à l'API Gemini de Google pour produire la réponse ; les conditions de Google lui permettent de les utiliser pour améliorer ses produits. Pour limiter les abus de l'assistant, l'adresse IP des visiteurs qui l'utilisent est conservée au plus un jour. Le CRM est une application privée, hébergée séparément de ce site chez un hébergeur cloud, accessible à moi seul.",
+          "Ce site est hébergé par Vercel, qui fournit aussi des statistiques de fréquentation agrégées sans cookie. Les questions posées à l'assistant du site sont transmises à l'API Gemini de Google pour produire la réponse ; les conditions de Google lui permettent de les utiliser pour améliorer ses produits. Pour limiter les abus de l'assistant, l'adresse IP des visiteurs qui l'utilisent est conservée au plus un jour. Le CRM est une application privée, accessible à moi seul : l'application web est hébergée par Vercel et sa base de données par Supabase dans l'Union européenne.",
         ],
       },
       {
@@ -91,13 +91,13 @@ function sections(locale: Locale, email: string): Section[] {
     {
       title: "Purpose and legal basis",
       body: [
-        "Business-to-business prospecting for my freelance services, based on my legitimate interest (GDPR Article 6(1)(f)). Messages relate to your professional role. The data is never sold or shared.",
+        "Business-to-business prospecting for my freelance services, based on my legitimate interest (GDPR Article 6(1)(f)). Messages relate to your professional role. The data is never sold; it is shared only with the service providers that run the CRM: its hosts (Vercel and Supabase), its email provider and Anthropic's AI service.",
       ],
     },
     {
       title: "Retention",
       body: [
-        "A contact's data is deleted 3 years after our last exchange. Deletion removes everything: the record, exchanges, summaries and link-tracking data.",
+        "A contact's data is deleted 3 years after our last exchange. Deletion removes everything: the record, exchanges, summaries and link-tracking data. Database backups may hold deleted data until the backup is deleted.",
       ],
     },
     {
@@ -124,7 +124,7 @@ function sections(locale: Locale, email: string): Section[] {
     {
       title: "Hosting",
       body: [
-        "This site is hosted by Vercel, which also provides aggregate, cookie-free visit statistics. Questions asked to the site's assistant are sent to Google's Gemini API to generate the answer; Google's terms allow it to use them to improve its products. To limit abuse of the assistant, the IP address of visitors who use it is kept for up to one day. The CRM is a private application, hosted separately from this site with a cloud hosting provider and accessible to me only.",
+        "This site is hosted by Vercel, which also provides aggregate, cookie-free visit statistics. Questions asked to the site's assistant are sent to Google's Gemini API to generate the answer; Google's terms allow it to use them to improve its products. To limit abuse of the assistant, the IP address of visitors who use it is kept for up to one day. The CRM is a private application, accessible to me only: the web application is hosted by Vercel and its database by Supabase in the European Union.",
       ],
     },
     {
