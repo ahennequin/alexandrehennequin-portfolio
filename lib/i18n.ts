@@ -89,6 +89,9 @@ export const MESSAGES = {
     crmTerms: {
       eyebrow: "Terms",
     },
+    crmTerms: {
+      eyebrow: "Terms",
+    },
     chat: {
       title: "Portfolio assistant",
       subtitle: "RAG over this site's content",
@@ -184,6 +187,9 @@ export const MESSAGES = {
       eyebrow: "Confidentialité",
       title: "Politique de confidentialité",
       updated: "Dernière mise à jour : 16 décembre 2026",
+    },
+    crmTerms: {
+      eyebrow: "Conditions",
     },
     crmTerms: {
       eyebrow: "Conditions",
