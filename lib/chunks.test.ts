@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { describe, it, test } from "node:test";
 import { assertUniqueChunkIds, buildChunks, type Chunk } from "./chunks.ts";
 import { getCv } from "./content.ts";
 import { LOCALES } from "./i18n.ts";
