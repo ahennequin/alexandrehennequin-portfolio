@@ -15,7 +15,7 @@ function sections(locale: Locale, email: string): Section[] {
         title: "Responsable du traitement",
         body: [
           `Alexandre Hennequin, consultant indépendant en IA et Data Science, Marseille. Contact : ${email}.`,
-          "Cette page explique quelles données je traite sur les professionnels que je contacte pour proposer mes services, et sur les visiteurs de ce site.",
+          "Cette page explique quelles données je traite sur les professionnels que je contacte pour proposer mes services ou avec qui je travaille, et sur les visiteurs de ce site.",
         ],
       },
       {
@@ -59,6 +59,16 @@ function sections(locale: Locale, email: string): Section[] {
         ],
       },
       {
+        title: "Contacts professionnels et réunions",
+        body: [
+          "En dehors de la prospection, je garde des notes sur les personnes avec qui je travaille ou que je rencontre professionnellement : nom, fonction, entreprise, adresse email professionnelle, et notes de nos réunions (comptes rendus, décisions, prochaines étapes). Ces notes ne contiennent rien sur la santé, les opinions, la religion ou la vie privée.",
+          "Finalité : assurer le suivi de nos échanges et de nos projets, fondée sur mon intérêt légitime (article 6.1.f du RGPD).",
+          "Ces notes restent sur mes propres machines : elles ne sont transmises à aucun prestataire, ni vendues, ni partagées.",
+          "Elles sont supprimées automatiquement 2 ans après notre dernier contact ; un compte rendu de réunion l'est 2 ans après la réunion. Si vous devenez un contact de prospection, ce sont les règles du CRM ci-dessus qui s'appliquent.",
+          "Pour y accéder, les corriger ou les faire effacer, écrivez-moi (voir « Vos droits »).",
+        ],
+      },
+      {
         title: "Hébergement",
         body: [
           "Ce site est hébergé par Vercel, qui fournit aussi des statistiques de fréquentation agrégées sans cookie. Les questions posées à l'assistant du site sont transmises à l'API Gemini de Google pour produire la réponse ; les conditions de Google lui permettent de les utiliser pour améliorer ses produits. Pour limiter les abus de l'assistant, l'adresse IP des visiteurs qui l'utilisent est conservée au plus un jour. Le CRM est une application privée, accessible à moi seul : l'application web est hébergée par Vercel et sa base de données par Supabase dans l'Union européenne.",
@@ -78,7 +88,7 @@ function sections(locale: Locale, email: string): Section[] {
       title: "Who processes your data",
       body: [
         `Alexandre Hennequin, independent AI & Data Science consultant (freelancer), Marseille, France. Contact: ${email}.`,
-        "This page explains what data I process about the professionals I contact to offer my services, and about visitors to this site.",
+        "This page explains what data I process about the professionals I contact to offer my services or work with, and about visitors to this site.",
       ],
     },
     {
@@ -119,6 +129,16 @@ function sections(locale: Locale, email: string): Section[] {
       title: "Calls",
       body: [
         "A call is recorded or transcribed only with your consent, asked at the start of the call. Without it, nothing is recorded. Notes are taken locally on my computer; no bot joins the call.",
+      ],
+    },
+    {
+      title: "Professional contacts and meetings",
+      body: [
+        "Outside prospecting, I keep notes on the people I work with or meet professionally: name, role, company, professional email address, and notes from our meetings (minutes, decisions, next steps). These notes hold nothing about health, opinions, religion or private life.",
+        "Purpose: following up on our exchanges and projects, based on my legitimate interest (GDPR Article 6(1)(f)).",
+        "These notes stay on my own machines: they are not passed to any service provider, sold or shared.",
+        "They are deleted automatically 2 years after our last contact; meeting minutes 2 years after the meeting. If you become a prospecting contact, the CRM rules above apply.",
+        "To access, correct or erase them, write to me (see \"Your rights\").",
       ],
     },
     {
