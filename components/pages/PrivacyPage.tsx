@@ -15,7 +15,7 @@ function sections(locale: Locale, email: string): Section[] {
         title: "Responsable du traitement",
         body: [
           `Alexandre Hennequin, consultant indépendant en IA et Data Science, Marseille. Contact : ${email}.`,
-          "Cette page explique quelles données je traite sur les professionnels que je contacte pour proposer mes services, et sur les visiteurs de ce site.",
+          "Cette page explique quelles données je traite sur les professionnels que je contacte pour proposer mes services ou avec qui je travaille, et sur les visiteurs de ce site.",
         ],
       },
       {
@@ -88,7 +88,7 @@ function sections(locale: Locale, email: string): Section[] {
       title: "Who processes your data",
       body: [
         `Alexandre Hennequin, independent AI & Data Science consultant (freelancer), Marseille, France. Contact: ${email}.`,
-        "This page explains what data I process about the professionals I contact to offer my services, and about visitors to this site.",
+        "This page explains what data I process about the professionals I contact to offer my services or work with, and about visitors to this site.",
       ],
     },
     {
