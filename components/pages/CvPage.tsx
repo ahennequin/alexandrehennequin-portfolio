@@ -73,16 +73,18 @@ export default async function CvPage({ locale }: { locale: Locale }) {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-4 border-l-2 border-signal pl-4">
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-signal">
-                    {t.cv.impact}
-                  </p>
-                  <ul className="mt-2 space-y-1.5 text-[15px] font-medium leading-relaxed text-signal">
-                    {exp.impact.map((impact) => (
-                      <li key={impact}>{impact}</li>
-                    ))}
-                  </ul>
-                </div>
+                {exp.impact.length > 0 && (
+                  <div className="mt-4 border-l-2 border-signal pl-4">
+                    <p className="font-mono text-xs uppercase tracking-[0.2em] text-signal">
+                      {t.cv.impact}
+                    </p>
+                    <ul className="mt-2 space-y-1.5 text-[15px] font-medium leading-relaxed text-signal">
+                      {exp.impact.map((impact) => (
+                        <li key={impact}>{impact}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </div>
               <aside className="font-mono text-xs text-graphite sm:pt-2 sm:text-right">
                 <p>{dateRange(exp.startDate, exp.endDate, t.months, t.cv.present)}</p>
